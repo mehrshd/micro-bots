@@ -1,22 +1,35 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 type Theme = 'dark' | 'light'
 
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    return document.documentElement.classList.contains('light')
-      ? 'light'
-      : 'dark'
+const getTheme = (): Theme =>
+  document.documentElement.classList.contains('light')
+    ? 'light'
+    : 'dark'
+
+const subscribe = (callback: () => void) => {
+  const observer = new MutationObserver(callback)
+
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
   })
 
-  useEffect(() => {
-    const root = document.documentElement
+  return () => observer.disconnect()
+}
 
-    root.classList.toggle('light', theme === 'light')
-  }, [theme])
+const getSnapshot = () => getTheme()
+
+export function useTheme() {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, () => 'dark')
 
   const toggleTheme = () => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+    const nextTheme = getTheme() === 'dark' ? 'light' : 'dark'
+
+    document.documentElement.classList.toggle(
+      'light',
+      nextTheme === 'light',
+    )
   }
 
   return { theme, toggleTheme }

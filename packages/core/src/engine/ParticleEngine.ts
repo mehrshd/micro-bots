@@ -1,4 +1,3 @@
-
 import { Particle } from '../core/Particle'
 import { AnimationLoop } from './AnimationLoop'
 
@@ -33,6 +32,32 @@ export class ParticleEngine {
       particle.targetX = target.x
       particle.targetY = target.y
     })
+  }
+
+  resize(
+    previousWidth: number,
+    previousHeight: number,
+    width: number,
+    height: number,
+  ): void {
+    if (
+      previousWidth <= 0 ||
+      previousHeight <= 0 ||
+      width <= 0 ||
+      height <= 0
+    ) return
+
+    const scaleX = width / previousWidth
+    const scaleY = height / previousHeight
+
+    for (const particle of this.particles) {
+      particle.x *= scaleX
+      particle.y *= scaleY
+      particle.targetX *= scaleX
+      particle.targetY *= scaleY
+      particle.velocityX *= scaleX
+      particle.velocityY *= scaleY
+    }
   }
 
   update(deltaTime: number): void {

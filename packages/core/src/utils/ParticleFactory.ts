@@ -3,7 +3,7 @@ import { Particle } from '../core/Particle'
 import type { PortraitSamplePoint } from '../samplers/PortraitSampler'
 import type { TextSamplePoint } from '../samplers/TextSampler'
 
-interface ParticleFactoryOptions {
+export interface ParticleFactoryOptions {
   width: number
   height: number
   count?: number

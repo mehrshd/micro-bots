@@ -1,12 +1,36 @@
+import { useEffect, useRef, type RefObject } from 'react'
+import {
+  ParticleEngine,
+  ParticleRenderer,
+  PortraitSampler,
+  TextSampler,
+  ParticleFactory,
+} from '@micro-bots/core'
 
-import { useEffect, type RefObject } from 'react'
-import { ParticleEngine, ParticleRenderer, PortraitSampler, TextSampler, ParticleFactory } from '@micro-bots/core'
+interface ParticleOptions {
+  color?: string
+  size?: number
+  density?: number
+}
 
 export function useParticleEngine(
   canvasRef: RefObject<HTMLCanvasElement | null>,
   imageRef: RefObject<HTMLImageElement | null>,
   sectionRef: RefObject<HTMLElement | null>,
+  options: ParticleOptions = {},
 ): void {
+  const {
+    color = '#ffffff',
+    size = 1,
+    density = 1,
+  } = options
+
+  const rendererRef = useRef<ParticleRenderer | null>(null)
+
+  useEffect(() => {
+    rendererRef.current?.setColor(color)
+  }, [color])
+
   useEffect(() => {
     const canvas = canvasRef.current
     const image = imageRef.current
@@ -14,10 +38,13 @@ export function useParticleEngine(
 
     if (!canvas || !image || !section) return
 
-    const renderer = new ParticleRenderer(canvas)
+    const renderer = new ParticleRenderer(canvas, { color, size })
+    rendererRef.current = renderer
 
     let width = 0
     let height = 0
+    let initialized = false
+    let visible = false
 
     const engine = new ParticleEngine(() => {
       renderer.clear(width, height)
@@ -36,20 +63,17 @@ export function useParticleEngine(
       canvas.getContext('2d')?.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
-    const buildParticles = () => {
-      if (!image.complete || image.naturalWidth === 0) return
-
-      resizeCanvas()
-
+    const getTargets = () => {
       const sectionBounds = section.getBoundingClientRect()
       const imageBounds = image.getBoundingClientRect()
+      const sampleDensity = Math.max(0.1, density)
 
       const portraitPoints = PortraitSampler.sample(image, {
         width: imageBounds.width,
         height: imageBounds.height,
         offsetX: imageBounds.left - sectionBounds.left,
         offsetY: imageBounds.top - sectionBounds.top,
-        sampleGap: 3,
+        sampleGap: Math.max(1, 3 / sampleDensity),
         brightnessThreshold: 45,
       })
 
@@ -57,74 +81,107 @@ export function useParticleEngine(
         '[data-particle-text]',
       )
 
-      const textParticles = Array.from(textElements).flatMap((element) => {
+      const textPoints = Array.from(textElements).flatMap((element) => {
         const bounds = element.getBoundingClientRect()
         const style = window.getComputedStyle(element)
-        const fontSize = Number.parseFloat(style.fontSize)
 
-        const sampleGap = fontSize <= 16 ? 1.5 : 1
-        const radius = fontSize <= 16 ? 0.55 : 1
-
-        const points = TextSampler.sample(
+        return TextSampler.sample(
           element.textContent?.trim() ?? '',
           {
             width: bounds.width,
             height: bounds.height,
             offsetX: bounds.left - sectionBounds.left,
             offsetY: bounds.top - sectionBounds.top,
-            fontSize,
+            fontSize: Number.parseFloat(style.fontSize),
             fontFamily: style.fontFamily,
             fontWeight: style.fontWeight,
-            sampleGap,
+            sampleGap: Math.max(1, 2 / sampleDensity),
           },
-        )
-
-        return ParticleFactory.createFromText(
-          points,
-          width,
-          height,
-          radius,
         )
       })
 
-      const particles = [
-        ...ParticleFactory.createFromPortrait(
-          portraitPoints,
-          width,
-          height,
-        ),
-        ...textParticles,
-      ]
+      return { portraitPoints, textPoints }
+    }
 
-      engine.clear()
+    const buildParticles = (rebuild = false) => {
+      if (!image.complete || image.naturalWidth === 0) return
+      if (width <= 0 || height <= 0) return
 
-      particles.forEach((particle) => {
+      if (rebuild && initialized) {
+        engine.stop()
+        engine.clear()
+        initialized = false
+      }
+
+      if (initialized) return
+
+      const { portraitPoints, textPoints } = getTargets()
+
+      const portraitParticles = ParticleFactory.createFromPortrait(
+        portraitPoints,
+        width,
+        height,
+      )
+
+      const textParticles = ParticleFactory.createFromText(
+        textPoints,
+        width,
+        height,
+        1,
+      )
+
+      ;[...portraitParticles, ...textParticles].forEach((particle) => {
         engine.addParticle(particle)
       })
 
+      initialized = true
       renderer.clear(width, height)
-      engine.start()
+
+      if (visible) engine.start()
     }
 
-    const observer = new ResizeObserver(() => {
-      buildParticles()
+    const handleImageLoad = () => buildParticles()
+
+    const resizeObserver = new ResizeObserver(() => {
+      resizeCanvas()
+      buildParticles(true)
     })
 
-    observer.observe(section)
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting
+
+        if (visible) {
+          if (!initialized) {
+            buildParticles()
+          } else {
+            engine.start()
+          }
+        } else {
+          engine.stop()
+        }
+      },
+      { threshold: 0.05 },
+    )
+
+    resizeCanvas()
+    resizeObserver.observe(section)
+    visibilityObserver.observe(section)
 
     if (image.complete) {
       buildParticles()
     } else {
-      image.addEventListener('load', buildParticles)
+      image.addEventListener('load', handleImageLoad)
     }
 
     return () => {
-      image.removeEventListener('load', buildParticles)
-      observer.disconnect()
-
+      image.removeEventListener('load', handleImageLoad)
+      resizeObserver.disconnect()
+      visibilityObserver.disconnect()
       engine.stop()
       engine.clear()
       renderer.clear(width, height)
+      rendererRef.current = null
     }
-  }, [canvasRef, imageRef, sectionRef])
+  }, [canvasRef, imageRef, sectionRef, size, density])
 }

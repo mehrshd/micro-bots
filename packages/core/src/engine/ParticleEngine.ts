@@ -1,5 +1,5 @@
 
-import { Particle } from './Particle'
+import { Particle } from '../core/Particle'
 import { AnimationLoop } from './AnimationLoop'
 
 interface ParticleTarget {

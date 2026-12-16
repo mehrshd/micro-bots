@@ -1,7 +1,7 @@
 
 import { Particle } from '../core/Particle'
-import type { PortraitSamplePoint } from '../core/PortraitSampler'
-import type { TextSamplePoint } from '../core/TextSampler'
+import type { PortraitSamplePoint } from '../samplers/PortraitSampler'
+import type { TextSamplePoint } from '../samplers/TextSampler'
 
 interface ParticleFactoryOptions {
   width: number

@@ -1,4 +1,4 @@
-import type { Particle } from './Particle'
+import type { Particle } from '../core/Particle'
 
 export class ParticleRenderer {
   private context: CanvasRenderingContext2D

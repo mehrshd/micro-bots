@@ -1,10 +1,6 @@
 
 import { useEffect, type RefObject } from 'react'
-import { ParticleEngine } from '../core/ParticleEngine'
-import { ParticleRenderer } from '../core/ParticleRenderer'
-import { PortraitSampler } from '../core/PortraitSampler'
-import { TextSampler } from '../core/TextSampler'
-import { ParticleFactory } from '../utils/ParticleFactory'
+import { ParticleEngine, ParticleRenderer, PortraitSampler, TextSampler, ParticleFactory } from '@micro-bots/core'
 
 export function useParticleEngine(
   canvasRef: RefObject<HTMLCanvasElement | null>,

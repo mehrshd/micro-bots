@@ -10,8 +10,28 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json"
-  }
+  },
+  "description": "A lightweight particle engine for creating interactive particle-based visuals",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mehrshd/micro-bots.git"
+  },
+  "homepage": "https://github.com/mehrshd/micro-bots#readme",
+  "bugs": {
+    "url": "https://github.com/mehrshd/micro-bots/issues"
+  },
+  "keywords": [
+    "particles",
+    "particle-engine",
+    "canvas",
+    "animation",
+    "generative-art"
+  ],
+  "license": "MIT"
 }

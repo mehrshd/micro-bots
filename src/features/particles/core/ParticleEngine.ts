@@ -10,7 +10,6 @@ interface ParticleTarget {
 export class ParticleEngine {
   private particles: Particle[] = []
   private animationLoop: AnimationLoop
-
   private readonly onUpdate: () => void
 
   constructor(onUpdate: () => void) {
@@ -31,7 +30,6 @@ export class ParticleEngine {
 
     this.particles.forEach((particle, index) => {
       const target = targets[index % targets.length]
-
       particle.targetX = target.x
       particle.targetY = target.y
     })

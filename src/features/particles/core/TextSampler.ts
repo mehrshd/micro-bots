@@ -7,6 +7,8 @@ export interface TextSamplePoint {
 export interface TextSamplerOptions {
   width: number
   height: number
+  offsetX?: number
+  offsetY?: number
   fontSize?: number
   fontFamily?: string
   fontWeight?: string
@@ -21,6 +23,8 @@ export class TextSampler {
     const {
       width,
       height,
+      offsetX = 0,
+      offsetY = 0,
       fontSize = 120,
       fontFamily = 'Arial',
       fontWeight = '700',
@@ -32,54 +36,45 @@ export class TextSampler {
     }
 
     const canvas = document.createElement('canvas')
-    canvas.width = width
-    canvas.height = height
+    canvas.width = Math.ceil(width)
+    canvas.height = Math.ceil(height)
 
     const context = canvas.getContext('2d')
-
-    if (!context) {
-      throw new Error('Canvas 2D context is not supported')
-    }
+    if (!context) throw new Error('Canvas 2D context is not supported')
 
     context.fillStyle = '#ffffff'
     context.textAlign = 'center'
     context.textBaseline = 'middle'
-
-    const maxWidth = width * 0.9
-    const maxHeight = height * 0.7
 
     let currentFontSize = fontSize
 
     context.font = `${fontWeight} ${currentFontSize}px ${fontFamily}`
 
     const metrics = context.measureText(text)
-
     const textWidth = metrics.width
     const textHeight =
-      metrics.actualBoundingBoxAscent +
-      metrics.actualBoundingBoxDescent
+      metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent
 
-    const scale = Math.min(
-      1,
-      maxWidth / textWidth,
-      maxHeight / textHeight,
-    )
+    if (textWidth === 0 || textHeight === 0) return []
 
+    const scale = Math.min(1, (width * 0.95) / textWidth, (height * 0.9) / textHeight)
     currentFontSize *= scale
 
     context.font = `${fontWeight} ${currentFontSize}px ${fontFamily}`
     context.fillText(text, width / 2, height / 2)
 
-    const imageData = context.getImageData(0, 0, width, height)
+    const imageData = context.getImageData(0, 0, canvas.width, canvas.height)
     const points: TextSamplePoint[] = []
 
-    for (let y = 0; y < height; y += sampleGap) {
-      for (let x = 0; x < width; x += sampleGap) {
-        const index = (y * width + x) * 4
-        const alpha = imageData.data[index + 3]
+    for (let y = 0; y < canvas.height; y += sampleGap) {
+      for (let x = 0; x < canvas.width; x += sampleGap) {
+        const index = (y * canvas.width + x) * 4
 
-        if (alpha > 128) {
-          points.push({ x, y })
+        if (imageData.data[index + 3] > 40) {
+          points.push({
+            x: x + offsetX,
+            y: y + offsetY,
+          })
         }
       }
     }

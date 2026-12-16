@@ -1,5 +1,7 @@
 
 import { Particle } from '../core/Particle'
+import type { PortraitSamplePoint } from '../core/PortraitSampler'
+import type { TextSamplePoint } from '../core/TextSampler'
 
 interface ParticleFactoryOptions {
   width: number
@@ -26,6 +28,45 @@ export class ParticleFactory {
         velocityY: 0,
         radius: Math.random() * 1.2 + 0.6,
         opacity: Math.random() * 0.5 + 0.5,
+      })
+    })
+  }
+
+  static createFromPortrait(
+    points: readonly PortraitSamplePoint[],
+    width: number,
+    height: number,
+  ): Particle[] {
+    return points.map((point) => {
+      return new Particle({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        targetX: point.x,
+        targetY: point.y,
+        velocityX: 0,
+        velocityY: 0,
+        radius: 0.7 + point.brightness * 1.3,
+        opacity: 0.4 + point.brightness * 0.6,
+      })
+    })
+  }
+
+  static createFromText(
+    points: readonly TextSamplePoint[],
+    width: number,
+    height: number,
+    radius = 1,
+  ): Particle[] {
+    return points.map((point) => {
+      return new Particle({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        targetX: point.x,
+        targetY: point.y,
+        velocityX: 0,
+        velocityY: 0,
+        radius,
+        opacity: 1,
       })
     })
   }

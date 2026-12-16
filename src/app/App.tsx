@@ -1,13 +1,11 @@
 
 import Layout from './Layout'
-import ParticleCanvas from '../features/particles/components/ParticleCanvas'
+import Hero from '../features/sections/hero/Hero'
 
 function App() {
   return (
     <Layout>
-      <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
-        <ParticleCanvas />
-      </section>
+      <Hero />
     </Layout>
   )
 }

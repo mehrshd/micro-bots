@@ -1,10 +1,12 @@
 
 import { useRef } from 'react'
 import ParticleCanvas from '../../particles/components/ParticleCanvas'
+import { useTheme } from '../../../hooks/useTheme'
 
 function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
+  const { theme } = useTheme()
 
   return (
     <section
@@ -15,6 +17,7 @@ function Hero() {
       <ParticleCanvas
         sectionRef={sectionRef}
         imageRef={imageRef}
+        color={theme === "dark" ? "#ffffff" : "#111827"}
       />
 
       <div className="relative z-10 order-2 mx-auto flex w-full max-w-2xl flex-col items-start lg:order-1">

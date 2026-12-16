@@ -1,9 +1,19 @@
 import type { Particle } from '../core/Particle'
 
+export interface ParticleRendererOptions {
+  color?: string
+  size?: number
+}
+
 export class ParticleRenderer {
   private context: CanvasRenderingContext2D
+  private color: string
+  private size: number
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    options: ParticleRendererOptions = {},
+  ) {
     const context = canvas.getContext('2d')
 
     if (!context) {
@@ -11,6 +21,16 @@ export class ParticleRenderer {
     }
 
     this.context = context
+    this.color = options.color ?? '#ffffff'
+    this.size = Math.max(1, options.size ?? 1)
+  }
+
+  setColor(color: string): void {
+    this.color = color
+  }
+
+  setSize(size: number): void {
+    this.size = Math.max(1, size)
   }
 
   clear(width: number, height: number): void {
@@ -19,19 +39,19 @@ export class ParticleRenderer {
 
   render(particles: readonly Particle[]): void {
     const context = this.context
+    context.fillStyle = this.color
 
     for (const particle of particles) {
       context.beginPath()
       context.arc(
         particle.x,
         particle.y,
-        particle.radius,
+        Math.max(1, particle.radius * this.size),
         0,
         Math.PI * 2,
       )
 
       context.globalAlpha = particle.opacity
-      context.fillStyle = '#ffffff'
       context.fill()
     }
 

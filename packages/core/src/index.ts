@@ -15,3 +15,6 @@ export type {
   TextSamplePoint,
   TextSamplerOptions,
 } from './samplers/TextSampler'
+
+export type { ParticleRendererOptions } from './renderers/ParticleRenderer'
+export type { ParticleFactoryOptions } from './utils/ParticleFactory'

@@ -7,6 +7,8 @@ interface ParticleCanvasProps {
   color?: string
   size?: number
   density?: number
+  detailMode?: boolean
+  simulationTrigger?: number
 }
 
 function ParticleCanvas({
@@ -15,6 +17,8 @@ function ParticleCanvas({
   color = '#ffffff',
   size = 1,
   density = 1,
+  detailMode = false,
+  simulationTrigger = 0,
 }: ParticleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -22,6 +26,8 @@ function ParticleCanvas({
     color,
     size,
     density,
+    detailMode,
+    simulationTrigger,
   })
 
   return (

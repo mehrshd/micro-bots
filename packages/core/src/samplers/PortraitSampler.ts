@@ -1,4 +1,3 @@
-
 export interface PortraitSamplePoint {
   x: number
   y: number
@@ -38,12 +37,12 @@ export class PortraitSampler {
       return []
     }
 
+    const step = Math.max(1, Math.round(sampleGap))
     const canvas = document.createElement('canvas')
     canvas.width = Math.ceil(width)
     canvas.height = Math.ceil(height)
 
     const context = canvas.getContext('2d')
-
     if (!context) {
       throw new Error('Canvas 2D context is not supported')
     }
@@ -73,8 +72,8 @@ export class PortraitSampler {
 
     const points: PortraitSamplePoint[] = []
 
-    for (let y = 0; y < canvas.height; y += sampleGap) {
-      for (let x = 0; x < canvas.width; x += sampleGap) {
+    for (let y = 0; y < canvas.height; y += step) {
+      for (let x = 0; x < canvas.width; x += step) {
         const index = (y * canvas.width + x) * 4
 
         const red = imageData.data[index]

@@ -1,4 +1,3 @@
-
 import { Particle } from '../core/Particle'
 import type { PortraitSamplePoint } from '../samplers/PortraitSampler'
 import type { TextSamplePoint } from '../samplers/TextSampler'
@@ -36,8 +35,11 @@ export class ParticleFactory {
     points: readonly PortraitSamplePoint[],
     width: number,
     height: number,
+    detailMode = false,
   ): Particle[] {
     return points.map((point) => {
+      const brightness = point.brightness
+
       return new Particle({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -45,8 +47,12 @@ export class ParticleFactory {
         targetY: point.y,
         velocityX: 0,
         velocityY: 0,
-        radius: 0.7 + point.brightness * 1.3,
-        opacity: 0.4 + point.brightness * 0.6,
+        radius: detailMode
+          ? 0.45 + brightness * 0.9
+          : 0.7 + brightness * 1.3,
+        opacity: detailMode
+          ? 0.18 + brightness * 0.82
+          : 0.4 + brightness * 0.6,
       })
     })
   }

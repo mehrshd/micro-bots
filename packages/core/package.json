@@ -8,6 +8,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/elements/MicroRobotElement.d.ts",
+      "import": "./dist/elements/MicroRobotElement.js"
     }
   },
   "files": [

@@ -22,7 +22,7 @@ export class ParticleRenderer {
 
     this.context = context
     this.color = options.color ?? '#ffffff'
-    this.size = Math.max(1, options.size ?? 1)
+    this.size = Math.max(0.1, options.size ?? 1)
   }
 
   setColor(color: string): void {
@@ -30,7 +30,7 @@ export class ParticleRenderer {
   }
 
   setSize(size: number): void {
-    this.size = Math.max(1, size)
+    this.size = Math.max(0.1, size)
   }
 
   clear(width: number, height: number): void {

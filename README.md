@@ -2,6 +2,14 @@
 
 # Micro Bots
 
+<p align="center">
+  <img src="https://img.shields.io/badge/%F0%9F%9A%A7-UNDER%20DEVELOPMENT-B8860B?style=flat-square" />
+</p>
+
+
+> The API and features are not finalized yet. Some things may change before the first stable release.
+ >
+
 <img src="./docs/imgRm.png" alt="Micro Bots Preview" width="100%" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Courier+New&size=18&duration=3000&pause=1000&color=888888&center=true&vCenter=true&width=600&lines=Small+particles%2C+interesting+things.;Turn+images+and+text+into+particles.;Let+the+little+bots+do+their+thing." alt="Typing animation" />
@@ -13,6 +21,8 @@ A lightweight particle engine for turning text and images into animated particle
 <p align="center">
   <a href="#installation"><img src="https://img.shields.io/badge/📦_Installation-252525?style=for-the-badge" /></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/🚀_Quick_Start-252525?style=for-the-badge" /></a>
+  <a href="#text"><img src="https://img.shields.io/badge/✍️_Text-252525?style=for-the-badge" /></a>
+  <a href="#image-with-detail-mode"><img src="https://img.shields.io/badge/🖼️_Images-252525?style=for-the-badge" /></a>
   <a href="#attributes"><img src="https://img.shields.io/badge/⚙️_Attributes-252525?style=for-the-badge" /></a>
   <a href="#examples"><img src="https://img.shields.io/badge/✨_Examples-252525?style=for-the-badge" /></a>
   <a href="#advanced-api"><img src="https://img.shields.io/badge/🔧_Advanced_API-252525?style=for-the-badge" /></a>
@@ -133,7 +143,7 @@ Text formation does not need to wait for image loading.
   detail
   sample-gap="3"
   brightness-threshold="45"
->
+ >
   <img
     src="/images/portrait.webp"
     data-particle-image
@@ -240,7 +250,7 @@ You can also set dimensions directly:
   width="400"
   height="300"
   color="#ffffff"
->
+ >
   <h1 data-particle-text>HELLO</h1>
 </micro-bot>
 ```

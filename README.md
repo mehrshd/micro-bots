@@ -2,14 +2,6 @@
 
 # Micro Bots
 
-<p align="center">
-  <img src="https://img.shields.io/badge/%F0%9F%9A%A7-UNDER%20DEVELOPMENT-B8860B?style=flat-square" />
-</p>
-
-
-> The API and features are not finalized yet. Some things may change before the first stable release.
- >
-
 <img src="./docs/microbot.gif" alt="Micro Bots Preview" width="100%" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Courier+New&size=18&duration=3000&pause=1000&color=888888&center=true&vCenter=true&width=600&lines=Small+particles%2C+interesting+things.;Turn+images+and+text+into+particles.;Let+the+little+bots+do+their+thing." alt="Typing animation" />

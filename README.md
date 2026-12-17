@@ -8,7 +8,7 @@
 
 
 > The API and features are not finalized yet. Some things may change before the first stable release.
-> 
+ >
 
 <img src="./docs/imgRm.png" alt="Micro Bots Preview" width="100%" />
 
@@ -16,18 +16,17 @@
 
 <br />
 
-<p align="center">
-  <img src="https://img.shields.io/badge/A_LIGHTWEIGHT_PARTICLE_ENGINE_FOR-252525?style=for-the-badge&labelColor=252525" /><br/>
-  <img src="https://img.shields.io/badge/INTERACTIVE_CANVAS_VISUALS-252525?style=for-the-badge&labelColor=252525" />
-</p>
+A lightweight particle engine for turning text and images into animated particle formations using Canvas.
 
 <p align="center">
-  <a href="#installation"><img src="https://img.shields.io/badge/📦_Installation-252525?style=for-the-badge&labelColor=252525" /></a>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/🚀_Quick_Start-252525?style=for-the-badge&labelColor=252525" /></a>
-  <a href="#text-particles"><img src="https://img.shields.io/badge/✍️_Text-252525?style=for-the-badge&labelColor=252525" /></a>
-  <a href="#image-particles"><img src="https://img.shields.io/badge/🖼️_Images-252525?style=for-the-badge&labelColor=252525" /></a>
-  <a href="#options"><img src="https://img.shields.io/badge/⚙️_Options-252525?style=for-the-badge&labelColor=252525" /></a>
-  <a href="#demo"><img src="https://img.shields.io/badge/🎮_Demo-252525?style=for-the-badge&labelColor=252525" /></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/📦_Installation-252525?style=for-the-badge" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/🚀_Quick_Start-252525?style=for-the-badge" /></a>
+  <a href="#text"><img src="https://img.shields.io/badge/✍️_Text-252525?style=for-the-badge" /></a>
+  <a href="#image-with-detail-mode"><img src="https://img.shields.io/badge/🖼️_Images-252525?style=for-the-badge" /></a>
+  <a href="#attributes"><img src="https://img.shields.io/badge/⚙️_Attributes-252525?style=for-the-badge" /></a>
+  <a href="#examples"><img src="https://img.shields.io/badge/✨_Examples-252525?style=for-the-badge" /></a>
+  <a href="#advanced-api"><img src="https://img.shields.io/badge/🔧_Advanced_API-252525?style=for-the-badge" /></a>
+  <a href="#demo-website"><img src="https://img.shields.io/badge/🎮_Demo-252525?style=for-the-badge" /></a>
 </p>
 
 </div>
@@ -36,24 +35,25 @@
 
 ## What is Micro Bots?
 
-Micro Bots is a small particle engine that turns text and images into moving particles.
+Micro Bots transforms text and images into animated particle formations.
 
-You can create particle text, build image portraits, change their appearance, and experiment with different particle behaviors.
+Its Custom Element API lets you create particle-based visuals directly in HTML without manually creating a canvas, sampling text or images, or managing an animation engine.
 
-No complicated setup. Just give the little bots something to work with.
+The core engine is framework-independent and can also be used directly through its lower-level API.
 
 ## Features
 
-- **Text particles** — turn regular text into particle formations.
-- **Image particles** — recreate images using tiny particles.
-- **Detail mode** — use image brightness to create more detailed shadows and highlights.
-- **Custom colors** — change particle colors.
-- **Particle sizing** — control the size of particles.
-- **Density control** — adjust the distance between sampled points.
-- **Animation engine** — update and render particles on Canvas.
-- **Swarm behavior** — let particles move around together.
-- **Responsive rendering** — resize the engine when the canvas changes.
-- **Lightweight core** — the core package does not depend on React.
+- **Simple Custom Element** — use Micro Bots directly in HTML.
+- **Text particles** — transform HTML text into particle formations.
+- **Image particles** — recreate images using sampled pixels.
+- **Text and image composition** — display multiple particle sources in one scene.
+- **Image fallback animation** — show scattered particles while images load.
+- **Loading mode** — animated particle swarm that forms a loading label.
+- **Simulation effect** — temporarily transform a particle formation into a loading animation.
+- **Detail mode** — adjust particle radius and opacity based on image brightness.
+- **Responsive rendering** — rebuild particle formations when the element changes size.
+- **Visibility awareness** — pause animation while the element is outside the viewport.
+- **Lightweight core** — no React or framework dependency.
 
 ## Installation
 
@@ -63,60 +63,261 @@ npm install @micro-bots/core
 
 ## Quick Start
 
-Create a canvas in your HTML:
+### 1. Register the Custom Element
+
+Import the element entry point once in your application's entry file:
+
+```ts
+import '@micro-bots/core/element'
+```
+
+This registers the `<micro-bot>` custom HTML element.
+
+### 2. Create particle text
+
+Add the `data-particle-text` attribute to any HTML element whose text should become particles:
 
 ```html
-<canvas id="particles"></canvas>
+<micro-bot color="#ffffff">
+  <h1 data-particle-text>
+    HELLO WORLD
+  </h1>
+</micro-bot>
 ```
 
-Then create your first particle engine:
+Micro Bots reads the element's text, dimensions, and computed font styles to generate the particle formation.
+
+### 3. Create an image formation
+
+Add `data-particle-image` to an image:
+
+```html
+<micro-bot color="#ffffff">
+  <img
+    src="/images/portrait.webp"
+    data-particle-image
+    alt="Portrait"
+  />
+</micro-bot>
+```
+
+The image is sampled and converted into particles. While the image is loading, scattered fallback particles can be displayed before the image formation appears.
+
+### 4. Combine text and images
+
+You can use multiple text and image sources inside the same element:
+
+```html
+<micro-bot color="#ffffff" density="1.2">
+  <h1 data-particle-text>
+    MICRO BOTS
+  </h1>
+
+  <img
+    src="/images/robot.webp"
+    data-particle-image
+    alt="Robot"
+  />
+</micro-bot>
+```
+
+Text formation does not need to wait for image loading.
+
+## Examples
+
+### Text
+
+```html
+<micro-bot color="#00ffcc">
+  <h1 data-particle-text>
+    ALOKI
+  </h1>
+</micro-bot>
+```
+
+### Image with detail mode
+
+```html
+<micro-bot
+  color="#ffffff"
+  detail
+  sample-gap="3"
+  brightness-threshold="45"
+ >
+  <img
+    src="/images/portrait.webp"
+    data-particle-image
+    alt="Portrait"
+  />
+</micro-bot>
+```
+
+The `detail` attribute adjusts particle radius and opacity according to sampled pixel brightness.
+
+### Loading animation
+
+```html
+<micro-bot
+  mode="loading"
+  color="#ffffff"
+  size="1"
+  width="400"
+  height="200"
+></micro-bot>
+```
+
+Loading mode creates a particle swarm, forms the word `LOADING`, pauses, and repeats the animation.
+
+The element's inner HTML content is not used in this mode.
+
+### Simulation effect
+
+You can trigger a temporary swarm and loading animation on an existing particle formation:
+
+```html
+<micro-bot id="portrait-bot">
+  <img
+    src="/images/portrait.webp"
+    data-particle-image
+    alt="Portrait"
+  />
+</micro-bot>
+```
+
+```ts
+const bot = document.querySelector('#portrait-bot')
+
+bot?.setAttribute('simulation-trigger', '1')
+```
+
+Change the attribute value to trigger the effect again:
+
+```ts
+bot?.setAttribute('simulation-trigger', '2')
+```
+
+The simulation temporarily scatters the particles, forms `LOADING`, and then restores the original formation.
+
+The effect runs when the element is visible and its original particle formation is ready.
+
+## Attributes
+
+| Attribute | Description | Default |
+| --- | --- | --- |
+| `color` | Particle color | `#ffffff` |
+| `size` | Particle size multiplier | `1` |
+| `density` | Particle density multiplier | `1` |
+| `sample-gap` | Distance between sampled image points | `3` |
+| `brightness-threshold` | Minimum image brightness to sample | `45` |
+| `detail` | Enables brightness-based particle detail | Disabled |
+| `width` | Element width | `100%` |
+| `height` | Element height | `100%` |
+| `mode` | Element mode. Use `loading` for the loading animation | Default mode |
+| `simulation-trigger` | Changing this value triggers the simulation effect | Not set |
+
+### Density and sampling
+
+- **`density`** controls the number of generated particles. Higher values generally create denser formations.
+- **`sample-gap`** controls the distance between sampled image points. Higher values produce fewer image particles.
+- **`brightness-threshold`** filters out image pixels below the configured brightness.
+- **`detail`** changes particle radius and opacity based on image brightness. It does not increase the number of sampled points.
+
+## Sizing and Layout
+
+By default, `<micro-bot>` fills the width and height of its parent.
+
+Make sure its parent has a defined height:
+
+```html
+<div class="hero">
+  <micro-bot color="#ffffff">
+    <h1 data-particle-text>HELLO WORLD</h1>
+  </micro-bot>
+</div>
+```
+
+```css
+.hero {
+  width: 100%;
+  height: 500px;
+}
+```
+
+You can also set dimensions directly:
+
+```html
+<micro-bot
+  width="400"
+  height="300"
+  color="#ffffff"
+ >
+  <h1 data-particle-text>HELLO</h1>
+</micro-bot>
+```
+
+Numeric dimensions are interpreted as pixels. CSS dimensions such as `400px`, `50vw`, and `100%` are also supported.
+
+The element observes its dimensions and rebuilds its particle formation when its size changes.
+
+## Framework Integration
+
+Micro Bots is a standard Custom Element, so it can be used in applications built with different frontend frameworks.
+
+Register it once in your application's entry point:
+
+```ts
+import '@micro-bots/core/element'
+```
+
+Then use the custom HTML tag in your framework's templates or components.
+
+For React, for example:
+
+```tsx
+import '@micro-bots/core/element'
+
+export function Hero() {
+  return (
+    <micro-bot color="#ffffff" density="1.2">
+      <h1 data-particle-text>
+        HELLO WORLD
+      </h1>
+    </micro-bot>
+  )
+}
+```
+
+Depending on your React and TypeScript versions, you may need to add a JSX type declaration for the `micro-bot` element.
+
+## Automatic Behavior
+
+The Custom Element manages its own lifecycle and rendering:
+
+- **Responsive updates:** observes size changes and rebuilds particle formations.
+- **Visibility handling:** pauses animation when outside the viewport and resumes when visible.
+- **Image loading:** waits for image loading and uses fallback particles while images are unavailable.
+- **Content observation:** detects changes to text, child elements, and particle-related attributes.
+- **Resource cleanup:** disconnects observers, clears timers, and stops animation when removed from the document.
+
+## Advanced API
+
+For applications that need direct control over particle generation, rendering, and animation, the lower-level classes are also exported.
 
 ```ts
 import {
+  Particle,
+  AnimationLoop,
   ParticleEngine,
   ParticleRenderer,
-  ParticleFactory,
-} from '@micro-bots/core'
-
-const canvas = document.querySelector<HTMLCanvasElement>(
-  '#particles',
-)!
-
-const renderer = new ParticleRenderer(canvas, {
-  color: '#ffffff',
-  size: 1,
-})
-
-const engine = new ParticleEngine(() => {
-  renderer.clear(canvas.width, canvas.height)
-  renderer.render(engine.getParticles())
-})
-
-const particles = ParticleFactory.createRandomParticles({
-  width: canvas.width,
-  height: canvas.height,
-  count: 300,
-})
-
-particles.forEach((particle) => engine.addParticle(particle))
-
-engine.start()
-```
-
-That's it. You have particles moving around.
-
-Not much yet, but everybody starts somewhere.
-
-## Text Particles
-
-Micro Bots can sample text and turn its shape into particle positions.
-
-```ts
-import {
+  PortraitSampler,
   TextSampler,
   ParticleFactory,
 } from '@micro-bots/core'
+```
 
+### Text sampling
+
+```ts
 const points = TextSampler.sample('HELLO WORLD', {
   width: 400,
   height: 120,
@@ -130,38 +331,16 @@ const particles = ParticleFactory.createFromText(
   points,
   400,
   120,
-  1,
 )
 ```
 
-The returned particles can be added to your `ParticleEngine`.
-
-### Text options
-
-| Option | Description |
-| --- | --- |
-| `width` | Sampling area width |
-| `height` | Sampling area height |
-| `fontSize` | Text size |
-| `fontFamily` | Font family |
-| `fontWeight` | Font weight |
-| `sampleGap` | Distance between sampled points |
-
-A smaller `sampleGap` creates more particles. More particles also mean more work for your browser. Choose wisely.
-
-## Image Particles
-
-You can also turn an image into particle positions.
+### Image sampling
 
 ```ts
-import {
-  PortraitSampler,
-  ParticleFactory,
-} from '@micro-bots/core'
+const image = new Image()
+image.src = '/images/portrait.webp'
 
-const image = document.querySelector<HTMLImageElement>(
-  '#portrait',
-)!
+await image.decode()
 
 const points = PortraitSampler.sample(image, {
   width: 400,
@@ -174,106 +353,46 @@ const particles = ParticleFactory.createFromPortrait(
   points,
   400,
   500,
-)
-```
-
-The sampler reads image brightness and creates points from the pixels.
-
-Brighter areas and darker areas can produce different particle appearances.
-
-### Detail Mode
-
-Want more visible image details?
-
-Pass `true` as the fourth argument:
-
-```ts
-const detailedParticles = ParticleFactory.createFromPortrait(
-  points,
-  400,
-  500,
   true,
 )
 ```
 
-Turn it off with `false`:
+The fourth argument enables brightness-based detail mode, which adjusts particle radius and opacity.
+
+### Engine and renderer
 
 ```ts
-const normalParticles = ParticleFactory.createFromPortrait(
-  points,
-  400,
-  500,
-  false,
-)
-```
+const canvas = document.querySelector('canvas')!
 
-`detailMode` changes particle radius and opacity according to pixel brightness.
-
-It does not increase the number of sampled points.
-
-| Value | Behavior |
-| --- | --- |
-| `false` | Normal particle appearance |
-| `true` | More brightness-based detail |
-
-## Particle Appearance
-
-### Renderer options
-
-```ts
 const renderer = new ParticleRenderer(canvas, {
   color: '#ffffff',
   size: 1,
 })
-```
 
-You can also update them later:
+let engine: ParticleEngine
 
-```ts
-renderer.setColor('#00ffcc')
-renderer.setSize(1.5)
-```
+engine = new ParticleEngine(() => {
+  renderer.clear(canvas.width, canvas.height)
+  renderer.render(engine.getParticles())
+})
 
-### Particle size
+particles.forEach((particle) => {
+  engine.addParticle(particle)
+})
 
-Particle size affects how large particles are rendered.
-
-```ts
-renderer.setSize(1)
-renderer.setSize(1.5)
-renderer.setSize(2)
-```
-
-### Particle colors
-
-Use any valid Canvas color:
-
-```ts
-renderer.setColor('#ffffff')
-renderer.setColor('#00ffcc')
-renderer.setColor('rgb(255, 120, 80)')
-```
-
-## Particle Engine
-
-The engine handles particle updates and animation.
-
-Some useful methods:
-
-```ts
 engine.start()
+```
+
+The engine also provides methods for controlling particles and swarm behavior:
+
+```ts
 engine.stop()
 engine.clear()
-
 engine.getParticles()
 engine.addParticle(particle)
 engine.setTargets(targets)
 engine.transitionTo(particles)
-```
 
-You can also experiment with swarm behavior:
-
-```ts
 engine.startSwarm({
   x: 0,
   y: 0,
@@ -281,74 +400,54 @@ engine.startSwarm({
   height: 500,
 })
 
-// Stop swarm behavior
 engine.stopSwarm()
 ```
 
-The engine does the moving. You decide where the little bots should go.
+These lower-level APIs are intended for developers who want to build custom particle experiences rather than use the ready-made Custom Element.
 
 ## Demo Website
 
-The repository also includes a demo website where you can see the engine in action.
-
-The demo currently includes:
+The repository includes a demo website showcasing:
 
 - Particle-based hero section.
-- Image portrait made from particles.
-- Text formed by particles.
+- Text and image particle formations.
 - Image reveal animation.
-- Blurred image background while particles are scattered.
-- Detail mode toggle.
+- Brightness-based detail mode.
 - Light and dark themes.
-- Loading animation with different particle sizes.
-- Particle swarm behavior.
+- Loading animation with adjustable particle sizes.
+- Particle swarm and simulation behavior.
 
-### Loading Animation
-
-The demo includes a loading animation where particles move around before forming the word `LOADING`.
-
-It also has different size settings:
-
-- Small
-- Medium
-- Large
-
-These are demo features, not separate components exported by the core package.
+These demos are examples built on top of the core package, not separate components exported by it.
 
 ## Project Structure
 
 ```text
 micro-bots/
 ├── apps/
-│   └── website/       # Demo website
+│   └── website/
 ├── packages/
-│   └── core/          # Particle engine package
+│   └── core/
 ├── docs/
 └── package.json
 ```
 
 ## Development
 
-Clone the repository:
+Clone the repository and install dependencies:
 
 ```bash
 git clone https://github.com/mehrshd/micro-bots.git
 cd micro-bots
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Start the demo:
+Start the demo website:
 
 ```bash
 npm run dev
 ```
 
-Build everything:
+Build the packages:
 
 ```bash
 npm run build
@@ -356,9 +455,13 @@ npm run build
 
 ## Browser Support
 
-Micro Bots uses the HTML Canvas 2D API.
+Micro Bots requires a browser with support for:
 
-A browser with Canvas 2D support is required.
+- Custom Elements
+- Canvas 2D
+- ResizeObserver
+- IntersectionObserver
+- MutationObserver
 
 ## License
 

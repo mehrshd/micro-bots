@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTheme } from '../../../hooks/useTheme'
-import { useLoadingSwarm } from '../../particles/hooks/useLoadingSwarm'
 
 const sizes = [
   { label: 'S', value: 0.85 },
@@ -9,29 +8,21 @@ const sizes = [
 ]
 
 function LoadingTest() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState(1)
 
   const { theme } = useTheme()
   const isDark = theme === 'dark'
   const color = isDark ? '#ffffff' : '#111827'
 
-  useLoadingSwarm(canvasRef, sectionRef, { color, size })
-
   return (
-    <section
-      ref={sectionRef}
+    <micro-bot
+      mode="loading"
+      color={color}
+      size={size}
       className={`relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden px-6 py-16 ${
         isDark ? 'bg-[#080808] text-white' : 'bg-[#f5f5f5] text-[#080808]'
       }`}
     >
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-      />
-
       <div className="relative z-10 mt-48 flex items-center justify-center gap-3">
         <span className="text-xs opacity-60">Particle size</span>
 
@@ -54,7 +45,7 @@ function LoadingTest() {
           ))}
         </div>
       </div>
-    </section>
+    </micro-bot>
   )
 }
 

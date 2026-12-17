@@ -1,25 +1,14 @@
-
-import { useRef } from 'react'
-import ParticleCanvas from '../../particles/components/ParticleCanvas'
 import { useTheme } from '../../../hooks/useTheme'
 
 function Hero() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const imageRef = useRef<HTMLImageElement>(null)
   const { theme } = useTheme()
 
   return (
-    <section
-      ref={sectionRef}
+    <micro-bot
       id="home"
+      color={theme === 'dark' ? '#ffffff' : '#111827'}
       className="relative grid min-h-screen grid-cols-1 items-center gap-10 overflow-hidden px-6 pb-16 pt-28 sm:px-10 md:px-12 lg:grid-cols-2 lg:gap-16 lg:px-24 lg:py-28"
     >
-      <ParticleCanvas
-        sectionRef={sectionRef}
-        imageRef={imageRef}
-        color={theme === "dark" ? "#ffffff" : "#111827"}
-      />
-
       <div className="relative z-10 order-2 mx-auto flex w-full max-w-2xl flex-col items-start lg:order-1">
         <p
           data-particle-text
@@ -74,7 +63,7 @@ function Hero() {
       <div className="relative z-10 order-1 mx-auto w-full max-w-70 sm:max-w-sm lg:order-2 lg:mt-0 lg:max-w-125">
         <div className="relative aspect-4/5 overflow-hidden">
           <img
-            ref={imageRef}
+            data-particle-image
             src="/images/aloki-portrait.webp"
             alt="Portrait of Aloki"
             className="h-full w-full object-cover object-center opacity-0 grayscale"
@@ -85,7 +74,7 @@ function Hero() {
           ALOKI — DIGITAL IDENTITY / 001
         </p>
       </div>
-    </section>
+    </micro-bot>
   )
 }
 

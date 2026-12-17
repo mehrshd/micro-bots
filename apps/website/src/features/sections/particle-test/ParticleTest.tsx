@@ -1,10 +1,7 @@
-import { useRef, useState } from 'react'
-import ParticleCanvas from '../../particles/components/ParticleCanvas'
+import { useState } from 'react'
 import { useTheme } from '../../../hooks/useTheme'
 
 function ParticleTest() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const imageRef = useRef<HTMLImageElement>(null)
   const [detailMode, setDetailMode] = useState(false)
   const { theme } = useTheme()
 
@@ -12,21 +9,16 @@ function ParticleTest() {
   const imageSrc = '/images/aloki-portrait.webp'
 
   return (
-    <section
-      ref={sectionRef}
+    <micro-bot
+      color={isDark ? '#ffffff' : '#111827'}
+      size="1.3"
+      density="1.5"
+      sample-gap="2"
+      detail={detailMode ? '' : undefined}
       className={`relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24 transition-colors duration-500 ${
         isDark ? 'bg-[#080808] text-white' : 'bg-[#f5f5f5] text-slate-900'
       }`}
     >
-      <ParticleCanvas
-        sectionRef={sectionRef}
-        imageRef={imageRef}
-        color={isDark ? '#ffffff' : '#111827'}
-        size={1.3}
-        density={1.5}
-        detailMode={detailMode}
-      />
-
       <img
         src={imageSrc}
         alt=""
@@ -44,7 +36,7 @@ function ParticleTest() {
       </div>
 
       <img
-        ref={imageRef}
+        data-particle-image
         src={imageSrc}
         alt=""
         className="pointer-events-none absolute left-[68%] top-1/2 z-0 h-[min(75vh,600px)] w-[min(65vw,480px)] -translate-x-1/2 -translate-y-1/2 object-contain opacity-0 grayscale"
@@ -62,7 +54,7 @@ function ParticleTest() {
       >
         Detail: {detailMode ? 'ON' : 'OFF'}
       </button>
-    </section>
+    </micro-bot>
   )
 }
 

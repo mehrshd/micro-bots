@@ -39,19 +39,40 @@ export class ParticleRenderer {
 
   render(particles: readonly Particle[]): void {
     const context = this.context
-    context.fillStyle = this.color
+    const buckets: Particle[][] = Array.from({ length: 8 }, () => [])
 
     for (const particle of particles) {
-      context.beginPath()
-      context.arc(
-        particle.x,
-        particle.y,
-        Math.max(1, particle.radius * this.size),
-        0,
-        Math.PI * 2,
-      )
+      const opacity = Math.max(0, Math.min(1, particle.opacity))
+      if (opacity <= 0) continue
 
-      context.globalAlpha = particle.opacity
+      const bucketIndex = Math.min(7, Math.round(opacity * 7))
+      buckets[bucketIndex].push(particle)
+    }
+
+    context.fillStyle = this.color
+
+    for (let index = 0; index < buckets.length; index++) {
+      const bucket = buckets[index]
+      if (bucket.length === 0) continue
+
+      context.globalAlpha = index / 7
+      context.beginPath()
+
+      for (const particle of bucket) {
+        context.moveTo(
+          particle.x + Math.max(0.35, particle.radius * this.size),
+          particle.y,
+        )
+
+        context.arc(
+          particle.x,
+          particle.y,
+          Math.max(0.35, particle.radius * this.size),
+          0,
+          Math.PI * 2,
+        )
+      }
+
       context.fill()
     }
 

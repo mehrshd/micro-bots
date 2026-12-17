@@ -16,9 +16,19 @@
 
 <br />
 
-A lightweight particle engine for creating interactive particle-based visuals with Canvas.
+<p align="center">
+  <img src="https://img.shields.io/badge/A_LIGHTWEIGHT_PARTICLE_ENGINE_FOR-252525?style=for-the-badge&labelColor=252525" /><br/>
+  <img src="https://img.shields.io/badge/INTERACTIVE_CANVAS_VISUALS-252525?style=for-the-badge&labelColor=252525" />
+</p>
 
-[Installation](#installation) · [Quick Start](#quick-start) · [Text](#text-particles) · [Images](#image-particles) · [Options](#options) · [Demo](#demo)
+<p align="center">
+  <a href="#installation"><img src="https://img.shields.io/badge/📦_Installation-252525?style=for-the-badge&labelColor=252525" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/🚀_Quick_Start-252525?style=for-the-badge&labelColor=252525" /></a>
+  <a href="#text-particles"><img src="https://img.shields.io/badge/✍️_Text-252525?style=for-the-badge&labelColor=252525" /></a>
+  <a href="#image-particles"><img src="https://img.shields.io/badge/🖼️_Images-252525?style=for-the-badge&labelColor=252525" /></a>
+  <a href="#options"><img src="https://img.shields.io/badge/⚙️_Options-252525?style=for-the-badge&labelColor=252525" /></a>
+  <a href="#demo"><img src="https://img.shields.io/badge/🎮_Demo-252525?style=for-the-badge&labelColor=252525" /></a>
+</p>
 
 </div>
 
